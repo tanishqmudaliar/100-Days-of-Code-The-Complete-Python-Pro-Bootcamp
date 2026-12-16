@@ -97,8 +97,10 @@ class DeploymentTests(unittest.TestCase):
             self.assertEqual(response.status_code, 200)
             return io.BytesIO(response.data)
 
+        # Use the actual Actions repository identity, independent of the server's allowlist.
+        repository = os.getenv("GITHUB_REPOSITORY", "tanishqmudaliar/100-Days-of-Code-The-Complete-Python-Pro-Bootcamp")
         with patch.dict(os.environ, WEBHOOK_SECRET=SECRET.decode(), GITHUB_SHA=self.target,
-                        GITHUB_REPOSITORY=deploy.REPOSITORY, GITHUB_REF="refs/heads/main"):
+                        GITHUB_REPOSITORY=repository, GITHUB_REF="refs/heads/main"):
             with patch.dict(client["main"].__globals__, urlopen=local_request):
                 client["main"]()
         self.assertEqual(paths, ["/github-webhook", "/health", "/"])

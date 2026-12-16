@@ -11,7 +11,11 @@ from pathlib import Path
 
 from flask import abort, jsonify, request
 
-REPOSITORY = "tanishqmudaliar/100-Days-of-Code---The-Complete-Python-Pro-Bootcamp"
+if __package__:
+    from .config import GITHUB_REPOSITORY as REPOSITORY
+else:
+    from config import GITHUB_REPOSITORY as REPOSITORY
+
 ROOT = Path("/home/100daysofcode/100-Days-of-Code-The-Complete-Python-Pro-Bootcamp")
 WSGI = Path("/var/www/100daysofcode_pythonanywhere_com_wsgi.py")
 STATE = ROOT.parent / ".portfolio-deploy"
@@ -90,16 +94,18 @@ def register_deployment(app, root=ROOT, wsgi=WSGI, state=STATE):
         expected = "sha256=" + hmac.digest(secret, raw, "sha256").hex()
         supplied = request.headers.get("X-Hub-Signature-256", "")
         if not hmac.compare_digest(expected.encode(), supplied.encode()):
-            abort(403)
+            return jsonify(error="Invalid signature. Check WEBHOOK_SECRET against the server secret."), 403
         payload = request.get_json()
         if not isinstance(payload, dict):
             abort(400)
         target = payload.get("sha")
         stamp = payload.get("timestamp")
-        if (payload.get("repository") != REPOSITORY or payload.get("ref") != "refs/heads/main"
+        if payload.get("repository") != REPOSITORY:
+            return jsonify(error="Repository mismatch. Check GITHUB_REPOSITORY in SERVER/config.py."), 403
+        if (payload.get("ref") != "refs/heads/main"
                 or type(stamp) is not int or abs(time.time() - stamp) > 300
                 or not isinstance(target, str) or not re.fullmatch("[0-9a-f]{40}", target)):
-            abort(403)
+            return jsonify(error="Invalid deployment branch, timestamp or commit."), 403
 
         def log(result):
             with (state / "history.log").open("a", encoding="utf-8") as history:

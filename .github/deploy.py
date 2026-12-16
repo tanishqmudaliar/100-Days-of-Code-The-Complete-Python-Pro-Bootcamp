@@ -44,8 +44,8 @@ def main():
         if result.get("status") != "ok" or result.get("revision") != target:
             sys.exit("Unexpected deployment response")
     except HTTPError as error:
-        if error.code == 409:
-            sys.exit(json.load(error)["error"])
+        if error.code in (403, 409) and error.headers.get_content_type() == "application/json":
+            sys.exit(f"HTTP {error.code}: {json.load(error)['error']}")
         sys.exit(f"Webhook returned HTTP {error.code}. Check SERVER/README.md and the server logs.")
     except OSError:
         # A reload can close the connection before the response arrives.

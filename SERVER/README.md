@@ -76,8 +76,8 @@ Console and Flashy sessions live in worker memory and reset when it reloads.
 ## PythonAnywhere deployment
 
 The [production site](https://100daysofcode.pythonanywhere.com/) uses Python 3.13.
-The GitHub repository is `tanishqmudaliar/100-Days-of-Code---The-Complete-Python-Pro-Bootcamp`.
-Its name has three hyphens after Code. The existing PythonAnywhere checkout has one.
+The GitHub repository is `tanishqmudaliar/100-Days-of-Code-The-Complete-Python-Pro-Bootcamp`.
+Use the canonical GitHub name in SERVER/config.py even if an older Git remote redirects to it.
 
 ### One-time setup
 
@@ -114,7 +114,7 @@ Its name has three hyphens after Code. The existing PythonAnywhere checkout has 
    ```
 
    Exclusive creation protects an existing key. Copy the value privately to
-   [GitHub Actions secrets](https://github.com/tanishqmudaliar/100-Days-of-Code---The-Complete-Python-Pro-Bootcamp/settings/secrets/actions)
+   [GitHub Actions secrets](https://github.com/tanishqmudaliar/100-Days-of-Code-The-Complete-Python-Pro-Bootcamp/settings/secrets/actions)
    as `WEBHOOK_SECRET` or set it in the `Production` environment. Use the same
    value on both sides. Keep it out of Git, logs, screenshots and chat.
    The public URL is fixed in `.github/deploy.py`. No PythonAnywhere API token
@@ -132,7 +132,7 @@ Its name has three hyphens after Code. The existing PythonAnywhere checkout has 
    `revision` agrees with `git rev-parse HEAD` from the checkout. A null revision
    means the worker could not initialize deployment. Check the checkout,
    secret file and PythonAnywhere error log, then reload.
-   Open [Actions](https://github.com/tanishqmudaliar/100-Days-of-Code---The-Complete-Python-Pro-Bootcamp/actions/workflows/deploy.yml)
+   Open [Actions](https://github.com/tanishqmudaliar/100-Days-of-Code-The-Complete-Python-Pro-Bootcamp/actions/workflows/deploy.yml)
    and choose **Run workflow** on `main` to verify the connection. An already
    running commit succeeds without a second reload.
 
