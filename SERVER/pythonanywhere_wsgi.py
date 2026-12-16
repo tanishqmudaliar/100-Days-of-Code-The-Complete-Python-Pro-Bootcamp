@@ -1,14 +1,9 @@
-"""PythonAnywhere WSGI entrypoint."""
+"""Bootstrap for /var/www/100daysofcode_pythonanywhere_com_wsgi.py."""
 
 import sys
-from pathlib import Path
 
-server_directory = Path(
-    "/home/YOUR_PYTHONANYWHERE_USERNAME/"
-    "100-Days-of-Code-The-Complete-Python-Pro-Bootcamp/SERVER"
-)
+repo = "/home/100daysofcode/100-Days-of-Code-The-Complete-Python-Pro-Bootcamp"
+if repo not in sys.path:
+    sys.path.insert(0, repo)
 
-if str(server_directory) not in sys.path:
-    sys.path.insert(0, str(server_directory))
-
-from app import app as application
+from SERVER.app import app as application

@@ -19,7 +19,7 @@ class PortfolioTests(unittest.TestCase):
         page = self.client.get("/").get_data(as_text=True)
         for day in (*range(1, 20), "3-python-pizza", "20-21", *range(22, 33)):
             self.assertIn(f'href="/day-{day}"', page)
-        self.assertEqual(self.client.get("/day-33").status_code, 404)
+        self.assertEqual(self.client.get("/no-such-project").status_code, 404)
 
     def test_arcade(self):
         for day, game in [("19", "race"), ("20-21", "snake"), ("22", "rally"), ("23", "crossing")]:

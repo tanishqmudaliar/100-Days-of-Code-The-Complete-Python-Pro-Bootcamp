@@ -14,12 +14,15 @@ try:
     from .config import GITHUB_REPOSITORY_URL
     from .discovery import REPOSITORY_DIR, discover_projects, get_project
     from .sessions import ProjectSession
+    from .deploy import register_deployment
 except ImportError:
     from config import GITHUB_REPOSITORY_URL
     from discovery import REPOSITORY_DIR, discover_projects, get_project
     from sessions import ProjectSession
+    from deploy import register_deployment
 
 app = Flask(__name__)
+register_deployment(app)
 SESSIONS: dict[str, ProjectSession] = {}
 GUI_STATE: dict[str, dict] = {}
 

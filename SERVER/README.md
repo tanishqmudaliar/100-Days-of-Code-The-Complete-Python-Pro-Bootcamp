@@ -73,16 +73,90 @@ side effects to EXCLUDED_PROJECTS until a suitable browser demo exists.
 Only explicitly listed demo images are served by the project asset route.
 Console and Flashy sessions live in worker memory and reset when it reloads.
 
-## PythonAnywhere setup
+## PythonAnywhere deployment
 
-1. Upload/clone this repository.
-2. Create a PythonAnywhere web app using Flask.
-3. Set the working directory to the repository root and the WSGI file to:
-   `SERVER/pythonanywhere_wsgi.py`.
-4. Install dependencies in the web app virtualenv with `pip install -r requirements.txt`.
+The [production site](https://100daysofcode.pythonanywhere.com/) uses Python 3.13.
+The GitHub repository is `tanishqmudaliar/100-Days-of-Code---The-Complete-Python-Pro-Bootcamp`.
+Its name has three hyphens after Code. The existing PythonAnywhere checkout has one.
 
-The WSGI file adds `SERVER` to `sys.path`, so the app works without moving any
-project folders.
+### One-time setup
+
+1. Publish these files to GitHub on `main`. The first workflow can test the code,
+   but its deploy job will fail until this initial setup is complete. In a
+   PythonAnywhere Bash console, check the existing checkout.
+
+   ```bash
+   cd /home/100daysofcode/100-Days-of-Code-The-Complete-Python-Pro-Bootcamp
+   git status --short --branch
+   git remote get-url origin
+   ```
+
+   Confirm the branch is `main`, origin points to the repository above and
+   there are no local changes. Preserve any server edits before continuing.
+   Check that Git can fetch without an interactive login. Activate the same
+   Python 3.13 virtual environment used in the Web tab, then run
+
+   ```bash
+   git pull --ff-only origin main
+   python -V
+   python -m pip install -r requirements.txt
+   python -c "from SERVER.app import app; print(app.test_client().get('/').status_code)"
+   ```
+
+   The last command should print 200. For future dependency changes, update
+   this environment separately. The webhook only updates Git and reloads the app.
+
+2. Generate the shared secret once, outside the checkout, from the same Bash console.
+
+   ```bash
+   (umask 077 && mkdir -p ~/.portfolio-deploy && python3.13 -c 'import pathlib, secrets; p = pathlib.Path.home() / ".portfolio-deploy/secret"; p.open("x").write(secrets.token_hex(32))')
+   cat ~/.portfolio-deploy/secret
+   ```
+
+   Exclusive creation protects an existing key. Copy the value privately to
+   [GitHub Actions secrets](https://github.com/tanishqmudaliar/100-Days-of-Code---The-Complete-Python-Pro-Bootcamp/settings/secrets/actions)
+   as `WEBHOOK_SECRET` or set it in the `Production` environment. Use the same
+   value on both sides. Keep it out of Git, logs, screenshots and chat.
+   The public URL is fixed in `.github/deploy.py`. No PythonAnywhere API token
+   or separate GitHub webhook registration is needed.
+
+3. In [PythonAnywhere Web](https://www.pythonanywhere.com/user/100daysofcode/webapps/),
+   keep the existing source and working directories. Back up
+   `/var/www/100daysofcode_pythonanywhere_com_wsgi.py`. If the file already
+   imports this checkout's Flask app, preserve that setup. Otherwise use
+   [pythonanywhere_wsgi.py](pythonanywhere_wsgi.py) as the import snippet,
+   keeping any existing environment initialization. The active WSGI file must
+   be writable by the web app. Click **Reload** once to load the new routes.
+
+4. Visit [health](https://100daysofcode.pythonanywhere.com/health). Confirm
+   `revision` agrees with `git rev-parse HEAD` from the checkout. A null revision
+   means the worker could not initialize deployment. Check the checkout,
+   secret file and PythonAnywhere error log, then reload.
+   Open [Actions](https://github.com/tanishqmudaliar/100-Days-of-Code---The-Complete-Python-Pro-Bootcamp/actions/workflows/deploy.yml)
+   and choose **Run workflow** on `main` to verify the connection. An already
+   running commit succeeds without a second reload.
+
+### Ongoing operation
+
+Pull requests to main run tests only. A push to main or a manual main run
+tests the GitHub revision on Linux with Python 3.13. Once tests pass, Actions
+sends a signed request to `/github-webhook`. The app checks the signature,
+timestamp, repository and branch, locks the deployment and fetches origin/main.
+It accepts only the tested tip, fast-forwards the checkout, then updates the
+active WSGI file timestamp. Actions checks the new worker's startup revision
+and the gallery. Reloads clear in-memory sessions.
+
+Check GitHub Actions, `~/.portfolio-deploy/history.log` and the PythonAnywhere
+error log if a deployment fails. A newer push can supersede an older run.
+Resolve local changes or branch divergence manually. Never discard server
+edits to force a deployment. To roll back a working deployment, revert the
+problematic commit on main and push. If the app cannot start, update the
+checkout manually to a tested fix and reload from the Web tab. A failed
+health check does not roll back files automatically.
+
+Run `python -m unittest SERVER.test_server SERVER.test_deploy -v` locally.
+The deployment tests use temporary Git repositories and a Flask test client.
+The file-lock test runs on Linux.
 
 The project runner resolves the active virtualenv's Python binary instead of
 using `sys.executable`. PythonAnywhere's WSGI process can expose uWSGI as
