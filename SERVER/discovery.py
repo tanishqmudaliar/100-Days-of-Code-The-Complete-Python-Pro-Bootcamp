@@ -1,15 +1,18 @@
 """Discover and classify projects stored beside the server."""
 
 import re
+from functools import lru_cache
 from pathlib import Path
 from typing import Optional
 
 try:
     from .config import EXCLUDED_FOLDERS, EXCLUDED_PROJECTS, PROJECT_GUIDES, GUI_PROJECTS
     from .models import Project
+    from .archive import ARCHIVE, EXERCISES
 except ImportError:
     from config import EXCLUDED_FOLDERS, EXCLUDED_PROJECTS, PROJECT_GUIDES, GUI_PROJECTS
     from models import Project
+    from archive import ARCHIVE, EXERCISES
 
 SERVER_DIR = Path(__file__).resolve().parent
 REPOSITORY_DIR = SERVER_DIR.parent
@@ -43,9 +46,22 @@ def _unsupported_reason(entrypoint: Optional[Path]) -> Optional[str]:
     return None
 
 
-def discover_projects() -> list[Project]:
+@lru_cache(maxsize=1)
+def discover_projects() -> tuple[Project, ...]:
+    """Build the catalog once per worker. Reload after changing project files."""
     projects = []
-    used_slugs: set[str] = set()
+    used_slugs = set()
+    for relative, (title, description, example) in EXERCISES.items():
+        script = REPOSITORY_DIR / ARCHIVE / relative
+        day = relative.split("/")[0]
+        if not script.is_file() or day in EXCLUDED_PROJECTS or relative in EXCLUDED_PROJECTS:
+            continue
+        guide = {"title": title, "description": description, "example_input": example}
+        slug = slugify(day)
+        if slug in used_slugs:
+            slug = slugify(f"{day} {title}")
+        used_slugs.add(slug)
+        projects.append(Project(day, slug, script.parent, script, (script,), True, guide=guide))
     for folder in sorted(REPOSITORY_DIR.iterdir(), key=lambda item: item.name.lower()):
         if not folder.is_dir() or folder.name == SERVER_DIR.name or folder.name.startswith("."):
             continue
@@ -64,7 +80,7 @@ def discover_projects() -> list[Project]:
             kind, unavailable_reason, runnable = "gui", None, True
             guide = GUI_PROJECTS[folder.name]
         else:
-            kind = "console"
+            kind = "editor" if folder.name in {"Day 24", "Day 32"} else "console"
             unavailable_reason = _unsupported_reason(entrypoint)
             runnable = entrypoint is not None and unavailable_reason is None
             guide = PROJECT_GUIDES.get(folder.name)
@@ -79,7 +95,12 @@ def discover_projects() -> list[Project]:
             guide=guide,
             kind=kind,
         ))
-    return projects
+
+    def day_number(project):
+        match = re.match(r"Day (\d+)", project.name)
+        return int(match[1]) if match else 1000
+
+    return tuple(sorted(projects, key=day_number))
 
 
 def get_project(slug: str) -> Optional[Project]:
