@@ -1,23 +1,24 @@
 {% extends "base.html" %}
 {% block content %}
 <p><a class="back-link" href="{{ url_for('index') }}">&larr; All projects</a></p>
-<p class="eyebrow">Now running</p>
+<p class="eyebrow">{{ project.name }}</p>
 <h1>{{ guide.get("title", project.name) }}</h1>
 <p>{{ guide.get("description", "") }}</p>
 <p class="muted">Entry point: {{ project.entrypoint.relative_to(project.path).as_posix() if project.entrypoint else "none" }}</p>
 <div class="actions"><a class="button" href="{{ github_url }}" target="_blank" rel="noopener">See the source</a></div>
-<p class="muted">{{ guide.get("instructions", "") }}</p>
+{% if guide.instructions %}<p class="muted">{{ guide.instructions }}</p>
+{% elif guide.example_input %}<details><summary>Example answers</summary><pre>{{ guide.example_input }}</pre></details>{% endif %}
 <div class="terminal">
   <div class="terminal-bar"><span class="terminal-dot red"></span><span class="terminal-dot yellow"></span><span class="terminal-dot green"></span><span>output</span></div>
   <pre class="{{ 'success' if waiting else 'failure' }}">{{ output }}</pre>
   {% if waiting %}
   <form method="post" class="terminal-form">
-    <input name="input" autocomplete="off" autofocus required placeholder="Your answer">
+    <input name="input" aria-label="Your answer" maxlength="500" autocomplete="off" autofocus required placeholder="Your answer">
     <input type="hidden" name="session_id" value="{{ session_id }}">
     <button type="submit">Reply</button>
   </form>
   {% else %}
-  <div class="terminal-form"><span class="muted">Done. Refresh to run it again.</span></div>
+  <div class="terminal-form"><a class="button" href="{{ url_for('project_page', slug=project.slug) }}">Run again</a></div>
   {% endif %}
 </div>
 {% endblock %}

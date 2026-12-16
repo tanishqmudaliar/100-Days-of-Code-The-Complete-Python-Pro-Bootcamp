@@ -5,16 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ title }}</title>
   <style>
-    body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #B1DDC6; font-family: Arial, sans-serif; }
-    .window { padding: 50px; display: flex; flex-direction: column; align-items: center; gap: 30px; }
-    .card { position: relative; width: 800px; max-width: 92vw; aspect-ratio: 800 / 526; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      height: 100dvh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #B1DDC6;
+      font-family: Arial, sans-serif;
+    }
+    .window {
+      box-sizing: border-box;
+      padding: clamp(16px, 4dvh, 50px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(12px, 3dvh, 30px);
+      max-height: 100dvh;
+    }
+    .card {
+      position: relative;
+      width: min(800px, 90vw, calc((100dvh - 220px) * 800 / 526));
+      aspect-ratio: 800 / 526;
+    }
     .card img { width: 100%; height: 100%; display: block; }
     .card span { position: absolute; left: 50%; transform: translateX(-50%); text-align: center; }
-    .card-title { top: 27%; font-style: italic; font-size: 40px; }
-    .card-word { top: 50%; transform: translate(-50%, -50%); font-weight: bold; font-size: 60px; }
-    .buttons { display: flex; gap: 60px; }
+    .card-title { top: 27%; font-style: italic; font-size: clamp(20px, 4dvh, 40px); }
+    .card-word { top: 50%; transform: translate(-50%, -50%); font-weight: bold; font-size: clamp(28px, 6dvh, 60px); }
+    .buttons { display: flex; gap: clamp(24px, 6vw, 60px); flex-shrink: 0; }
     .buttons button { background: none; border: 0; cursor: pointer; padding: 0; }
-    .buttons img { width: 100px; height: 100px; }
+    .buttons img { width: clamp(56px, 10dvh, 100px); height: clamp(56px, 10dvh, 100px); }
     .back { position: fixed; top: 1rem; left: 1rem; font-family: -apple-system, system-ui, sans-serif; color: #2f2013cc; text-decoration: none; }
   </style>
 </head>

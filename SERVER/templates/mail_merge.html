@@ -6,16 +6,17 @@
 <p>{{ guide.get("description", "") }}</p>
 <div class="actions"><a class="button" href="{{ github_url }}" target="_blank" rel="noopener">See the source</a></div>
 <p class="muted">{{ guide.get("instructions", "") }}</p>
-<form method="post" class="mail-merge">
+<form action="#letters" method="post" class="mail-merge">
   <div class="editor-grid">
-    <label>Letter template — starting_letter.txt<textarea name="starting_letter" rows="12">{{ letter }}</textarea></label>
-    <label>Guest list — invited_names.txt<textarea name="invited_names" rows="12">{{ names }}</textarea></label>
+    <label>Letter template<textarea name="starting_letter" maxlength="10000" required rows="12">{{ letter }}</textarea></label>
+    <label>Guest list (up to 100)<textarea maxlength="5000" required name="invited_names" rows="12">{{ names }}</textarea></label>
   </div>
   <p class="muted">These are scratch copies — edit freely, nothing here touches the repo.</p>
-  <button type="submit">Merge and generate</button>
+  <button type="submit">Preview letters</button>
 </form>
+{% if error %}<p id="letters" role="alert">{{ error }}</p>{% endif %}
 {% if letters %}
-<h2>Your letters</h2>
+<h2 id="letters">Your letters</h2>
 <div class="letters">{% for name, content in letters %}
   <article><h3>letter_for_{{ name }}.txt</h3><pre>{{ content }}</pre></article>
 {% endfor %}</div>

@@ -13,6 +13,12 @@
     button.b2 { grid-column: 3; grid-row: 1; }
     input { grid-column: 4; grid-row: 3; padding: 6px; font-size: 14px; }
     .back { position: fixed; top: 1rem; left: 1rem; font-family: -apple-system, system-ui, sans-serif; color: #2f2013cc; text-decoration: none; }
+    @media (max-width: 680px) {
+      .window { display: flex; flex-direction: column; padding: 1rem; min-width: 0; overflow-wrap: anywhere; }
+      .window > * { max-width: 100%; box-sizing: border-box; }
+      input { order: 1; font-size: 16px; }
+      button { order: 2; }
+    }
   </style>
 </head>
 <body>
@@ -21,7 +27,7 @@
     <div id="label" class="label">I am a label</div>
     <button class="b1" onclick="clicked()">Click Me</button>
     <button class="b2" onclick="clicked()">Click Me</button>
-    <input id="entry" type="text">
+    <input id="entry" aria-label="New label text" type="text">
   </div>
 <script>
 function clicked() {

@@ -1,18 +1,81 @@
 {% extends "base.html" %}
 {% block content %}
-<div class="hero">
-  <p class="eyebrow">100 Days of Code</p>
-  <h1>Pick a project, run it live</h1>
-  <p class="muted">Every project below runs straight from this repo's source — type an answer, watch it respond, no setup required.</p>
+{% set types = {'console': 'Console', 'gui': 'Interactive', 'editor': 'Editor'} %}
+{% set icons = {
+'day-1':'M9 17V5l12-3v12M9 9l12-3M9 17a3 3 0 1 1-6 0 3 3 0 1 1 6 0m12-3a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+'day-2':'M5 19 19 5M9 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0m10 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+'day-3':'M2 12h20v9H2z M2 12V9a5 5 0 0 1 5-5h10a5 5 0 0 1 5 5v3m-12 0v4h4v-4',
+'day-3-python-pizza':'M3 6Q12 0 21 6L12 22zM5 9q7-5 14 0M10 11h.5m3 3h.5',
+'day-4':'M9 17a3 3 0 1 1-6 0 3 3 0 1 1 6 0M9 7a3 3 0 1 1-6 0 3 3 0 1 1 6 0M8 9l13 11M8 15 21 4',
+'day-5':'M12 10a5 5 0 1 1-10 0 5 5 0 1 1 10 0m0 0h10v4m-4-4v3',
+'day-6':'M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18',
+'day-7':'M3 20h4m3 0h4m3 0h4M8 15l4-11 4 11m-6-4h4',
+'day-8':'M6 7h14l-4-4M18 17H4l4 4M3 7h.1M21 17h.1',
+'day-9':'M4 21h11M3 10l8-8 5 5-8 8zM12 11l9 9',
+'day-10':'M5 2h14v20H5zM8 6h8M9 12h.1m6 0h.1M9 17h.1m6 0h.1',
+'day-11':'M3 6h13v16H3zM8 2h12v16M7 16l3-6 3 6m-5-2h4',
+'day-12':'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 12h.1',
+'day-13':'M5 2h10l5 5v15H5zM9 9h5m-5 4h7m-7 4h6',
+'day-14':'M7 20V4L3 8m4-4 4 4m6-4v16l-4-4m4 4 4-4',
+'day-15':'M3 9h14v6a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z M17 10h2a3 3 0 0 1 0 6h-2 M6 3v2m4-2v2m4-2v2',
+'day-18':'M12 2 22 12 12 22 2 12z M5 5h14v14H5z',
+'day-19':'M5 22V3m0 1c6-4 8 4 15 0v10c-7 4-9-4-15 0',
+'day-20-21':'M5 5h10a4 4 0 0 1 0 8H8a3 3 0 0 0 0 6h11M3 5h.1',
+'day-22':'M3 4v10M21 10v10M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+'day-23':'M3 4h18M3 20h18M3 12h3m5 0h2m5 0h3',
+'day-25':'M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3z M9 2v17m6-14v17',
+'day-16':'M3 9h14v6a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z M17 10h2a3 3 0 0 1 0 6h-2 M6 3v2m4-2v2m4-2v2',
+'day-17':'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3v.1',
+'day-24':'M2 5h20v14H2z M2 6l10 8 10-8',
+'day-26':'M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4',
+'day-27':'M9 19H3V4h18v7M3 9h18m-9 3 9 4-4 1-1 5z',
+'day-28':'M21 14a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M10 2h4m-2 3V2m6 5 2-2m-8 9 3-4',
+'day-29':'M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3m-4 5v2',
+'day-30':'M2 17 8 4l6 13M4 13h8m2 1 3 3 5-6',
+'day-31':'M3 8h15v13H3z M7 5h14v12M7 13h7m-7 4h4',
+'day-32':'M3 10h18v11H3z M3 15q3 3 6 0 3 3 6 0 3 3 6 0M7 10V6m5 4V4m5 6V6'
+} %}
+<header class="mast"><strong><b>&gt;_</b> 100 Days of Code</strong><a href="{{ repository }}">GitHub ↗</a></header>
+<section class="hero">
+  <div><p class="eyebrow">Python portfolio</p>
+  <h1>Project playground</h1>
+  <p>Explore {{ projects|length }} Python demos. Pick one to try in your browser.</p></div>
+  <svg viewBox="0 0 280 170" aria-hidden="true">
+    <circle cx="207" cy="85" r="73" fill="#bde9be"/>
+    <g transform="rotate(-6 135 85)" stroke="#153f38" stroke-width="3">
+      <rect x="46" y="30" width="181" height="119" rx="12" fill="#55cc95"/>
+      <rect x="38" y="21" width="181" height="119" rx="12" fill="#173e38"/>
+      <path d="M39 49h179" stroke="#54786e"/>
+      <path d="m63 73 19 16-19 16m30 0h26" fill="none" stroke="#89f9bc" stroke-width="7"/>
+    </g>
+    <circle cx="53" cy="44" r="4" fill="#ffa490"/><circle cx="67" cy="43" r="4" fill="#ffdf88"/><circle cx="81" cy="41" r="4" fill="#83e9bd"/>
+    <path d="M211 83l15 65 11-17 14 17 10-9-15-16 21-7z" fill="#ffda74" stroke="#153f38" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M14 77v20M4 87h20M240 16v24m-12-12h24" stroke="#187456" stroke-width="4"/>
+  </svg>
+</section>
+<div class="toolbar" hidden>
+  <div role="group" aria-label="Filter by type">
+  {% for key, label in [('all','All projects')] + types.items()|list %}
+    <button data-filter="{{ key }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ label }}</button>
+  {% endfor %}
+  </div>
+  <input type="search" aria-label="Search projects by name or day" placeholder="Search by name or day">
 </div>
+<p id="count" role="status"></p>
 <div class="grid">
 {% for project in projects %}
-  <article>
-    <h2>{{ project.guide.get("title", project.name) if project.guide else project.name }}</h2>
-    <p>{{ project.guide.get("description", "A small Python program you can run right here.") if project.guide else "A small Python program you can run right here." }}</p>
-    <span class="tag">{{ "Interactive window" if project.kind == "gui" else "Live in browser" }}</span>
-    <p><a class="button" href="{{ url_for('project_page', slug=project.slug) }}">Run it</a></p>
-  </article>
+  {% set guide = project.guide or {} %}
+  <a class="tile {{ project.kind }}" href="{{ url_for('project_page', slug=project.slug) }}" data-type="{{ project.kind }}" data-day="{{ project.name }}">
+    <div class="meta">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ icons.get(project.slug, 'M4 5l7 7-7 7m9 0h7') }}"/></svg>
+      {{ project.name }}<span>{{ types[project.kind] }}</span>
+    </div>
+    <h2>{{ guide.get('title', project.name) }}</h2>
+    <p>{{ guide.get('description', 'Run this Python program in your browser.') }}</p>
+    <strong>Open project <span aria-hidden="true">→</span></strong>
+  </a>
 {% endfor %}
 </div>
+<div id="empty" hidden><h2>No matching projects</h2><button>Clear search and filters</button></div>
+<script src="{{ url_for('static', filename='catalog.js') }}"></script>
 {% endblock %}
