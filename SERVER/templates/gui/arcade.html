@@ -1,0 +1,21 @@
+{% extends "gui/lab.html" %}
+{% block lab %}
+<p>{{ project.guide.controls }}</p>
+<section class="arcade" data-game="{{ project.guide.game }}">
+  <div class="game-bar">
+    {% if project.guide.game == "race" %}
+    <label>Pick <select id="pick" aria-label="Choose a turtle"></select></label>
+    {% endif %}
+    <strong id="score"></strong>
+  </div>
+  <canvas width="1440" height="960" aria-label="{{ title }}" tabindex="0"></canvas>
+  <div class="game-bar">
+    <span id="message" role="status"></span>
+    <div class="controls">
+      <button id="play">Start</button>
+      <button id="restart">Restart</button>
+    </div>
+  </div>
+</section>
+<script type="module" src="{{ url_for('static', filename='arcade.js') }}"></script>
+{% endblock %}

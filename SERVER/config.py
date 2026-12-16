@@ -29,7 +29,6 @@ PROJECT_GUIDES = {
             "to inspect the machine or off to finish."
         ),
         "example_input": "latte\n10\n0\n0\n0\noff\n",
-        "prompt_pattern": r"(?:What would you like\?.*:|How many .*?:)$",
     },
     "Day 17": {
         "title": "True or false quiz",
@@ -39,16 +38,20 @@ PROJECT_GUIDES = {
             "question before reading each answer and ends after question 12."
         ),
         "example_input": "True\nFalse\nTrue\nTrue\nTrue\nFalse\nTrue\nFalse\nTrue\nTrue\nFalse\nTrue\n",
-        "prompt_pattern": r"Q\d+: .* \(True/False\)$",
     },
     "Day 24": {
         "title": "Mail merge",
         "description": "Creates a personalized letter for every name in the input file.",
         "instructions": (
-            "This project needs no input. Run it to replace [name] in the "
-            "template and write letters into Output/ReadyToSend."
+            "Use [name] in your letter and enter one guest per line. "
+            "Preview the personalized letters below."
         ),
         "example_input": "",
+    },
+    "Day 32": {
+        "title": "Birthday letters",
+        "description": "Personalize a birthday message and preview it with sample names.",
+        "instructions": "Use [NAME] for each recipient. This preview never sends email or reads your contacts.",
     },
     "Day 26": {
         "title": "NATO phonetic alphabet",
@@ -58,7 +61,6 @@ PROJECT_GUIDES = {
             "phonetic dictionary and then the code words for your input."
         ),
         "example_input": "hello\n",
-        "prompt_pattern": r"Enter a word: $",
     },
     "Day 30": {
         "title": "NATO phonetic alphabet (validated)",
@@ -68,13 +70,50 @@ PROJECT_GUIDES = {
             "rejected and the project asks again until a valid word is entered."
         ),
         "example_input": "python\n",
-        "prompt_pattern": r"Enter a word: $",
     },
 }
 
 GUI_PROJECTS = {
+    "Day 18": {
+        "title": "Turtle drawing studio",
+        "template": "gui/studio.html",
+        "description": "Explore six drawings, from dashed lines to a 180-circle spirograph.",
+    },
+    "Day 19": {
+        "title": "Turtle race",
+        "template": "gui/arcade.html",
+        "game": "race",
+        "description": "Pick a turtle and cheer it on in a six-lane sprint.",
+        "controls": "Choose your color before starting. Each race has a fresh set of random steps.",
+    },
+    "Day 20 & 21": {
+        "title": "Snake orchard",
+        "template": "gui/arcade.html",
+        "game": "snake",
+        "description": "Collect apples, grow longer and beat your personal best.",
+        "controls": "Steer with arrows, WASD or a swipe. Avoid the edges and your tail.",
+    },
+    "Day 22": {
+        "title": "Paddle rally",
+        "template": "gui/arcade.html",
+        "game": "rally",
+        "description": "Challenge a friend to a two-player paddle match. First to seven wins.",
+        "controls": "Left player uses W and S. Right player uses ↑ and ↓. On touchscreens, drag on your half.",
+    },
+    "Day 23": {
+        "title": "Turtle crossing",
+        "template": "gui/arcade.html",
+        "game": "crossing",
+        "description": "Find a gap in traffic and reach the far side as the cars speed up.",
+        "controls": "Press ↑ or W, or tap the road to advance one lane. Wait for gaps between cars.",
+    },
+    "Day 25": {
+        "title": "India states quiz",
+        "template": "gui/states.html",
+        "description": "Name all 28 states, locate them on the map and review the ones you missed.",
+    },
     "Day 27": {
-        "title": "My first GUI Program",
+        "title": "My first GUI",
         "template": "gui/first_gui.html",
         "description": "Type into the entry field, click either button, and the label updates to match.",
     },
@@ -86,7 +125,7 @@ GUI_PROJECTS = {
     "Day 29": {
         "title": "Password Manager",
         "template": "gui/password_manager.html",
-        "description": "Generates a random password and copies it to your clipboard. Nothing entered here is saved.",
+        "description": "Generate and look up sample passwords in this tab. Use fictional details.",
     },
     "Day 31": {
         "title": "Flashy",

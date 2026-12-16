@@ -1,0 +1,26 @@
+{% extends "gui/lab.html" %}
+{% block lab %}
+<p>Type one state at a time. Select a name in the list to highlight its location.</p>
+<div class="lab">
+  <svg id="map" viewBox="0 0 478 561" role="img" aria-label="India with numbered state markers">
+    <image href="{{ url_for('project_asset',slug=project.slug,filename='blank_states_img.gif') }}" width="478" height="561"/>
+    {% for state in states %}
+    <g data-state="{{ state.state }}" transform="translate({{ 239 + state.x|int }},{{ 280.5 - state.y|int }})" hidden>
+      <title>{{ state.state }}</title><circle r="9"/><text y="4" text-anchor="middle"></text>
+    </g>
+    {% endfor %}
+  </svg>
+  <section>
+    <strong id="score"></strong>
+    <progress max="{{ states|length }}" value="0" aria-label="States found"></progress>
+    <form id="guess">
+      <label for="state">State name</label>
+      <div class="controls"><input id="state" autocomplete="off" required placeholder="Enter a state"><button>Check</button></div>
+    </form>
+    <p role="status" id="feedback">Start anywhere on the map.</p>
+    <div class="controls"><button id="finish">Show missed states</button><button id="restart">Restart</button></div>
+    <div id="results"></div>
+  </section>
+</div>
+<script src="{{ url_for('static',filename='states.js') }}"></script>
+{% endblock %}

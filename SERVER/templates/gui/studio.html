@@ -1,0 +1,28 @@
+{% extends "gui/lab.html" %}
+{% block lab %}
+<p>Choose a sketch to see how simple movements build up a pattern.</p>
+<div class="lab">
+  <canvas width="1000" height="1000" aria-label="Turtle drawing" data-palette='{{ palette|tojson }}'></canvas>
+  <section>
+    <label for="sketch">Sketch</label>
+    <select id="sketch">
+      <option value="spirograph">Spirograph</option>
+      <option value="dashes">Dotted line</option>
+      <option value="square">Square</option>
+      <option value="shapes">Nested polygons</option>
+      <option value="walk">Random walk</option>
+      <option value="dots">Dot painting</option>
+    </select>
+    <p id="description"></p>
+    <label for="steps">Drawing progress</label>
+    <input type="range" min="0" value="0" id="steps">
+    <output for="steps"></output>
+    <div class="controls"><button id="play">Pause</button><button id="reset">Redraw</button></div>
+    <label for="colors">Colors</label>
+    <select id="colors"><option value="random">Random colors</option><option value="image">From image.jpg</option></select>
+    <div id="palette" aria-label="Image palette"></div>
+    <a id="download" download="drawing.png">Save drawing ↓</a>
+  </section>
+</div>
+<script src="{{ url_for('static',filename='studio.js') }}"></script>
+{% endblock %}

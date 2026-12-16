@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<nav class="mast"><a href="{{ url_for('index') }}">← All projects</a><a href="{{ github_url }}">View source ↗</a></nav>
+<p class="eyebrow">{{ project.name }} · Interactive</p>
+<h1>{{ title }}</h1>
+{% block lab %}{% endblock %}
+{% endblock %}
